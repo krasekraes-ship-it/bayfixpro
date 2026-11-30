@@ -314,7 +314,7 @@ footer a{text-decoration:none} footer a:hover{color:var(--teal)}
       <span class="pill">🧹 Cleaning only — for Airbnb, Vrbo &amp; short-term rentals</span>
       <h1>Airbnb Cleaning in <em>Bayonne, NJ</em> — Vrbo &amp; Short-Term Rental Turnover Cleaning</h1>
       <div class="ar-line ar" dir="rtl" lang="ar" style="text-align:left">تنظيف شقق فندقية لـ Airbnb و Vrbo في بايون، نيوجيرسي</div>
-      <p class="sub">We clean <strong>only</strong> short-term rental apartments — nothing else. Between check-out and check-in we deep-clean, remake beds with the clean bedding at the unit, sanitize bathrooms and restock everything, so your next guest walks into a 5-star stay.</p>
+      <p class="sub">We clean <strong>only</strong> short-term rental apartments — nothing else. Between check-out and check-in we deep-clean, remake beds with the clean bedding at the unit, sanitize bathrooms and restock everything, so your next guest walks into a spotless, photo-ready stay.</p>
       <div class="hero-ctas">
         <a class="btn btn-amber" href="sms:+18455381219">💬 Message (845) 538-1219</a>
         <a class="btn btn-ghost" href="#quote">Get My Free Quote →</a>
@@ -461,7 +461,7 @@ footer a{text-decoration:none} footer a:hover{color:var(--teal)}
       <button class="tab" role="tab" aria-selected="false" data-room="living">🛋️ Living Areas</button>
     </div>
     <div class="check-panel">
-      <img id="roomImg" src="images/Messenger_creation_1CEC7B91-527B-4C72-BF47-677D09846686_3_yzmw.jpeg" alt="Made bed with clean bedding provided at the unit in a cleaned Bayonne Airbnb bedroom" width="1000" height="667" loading="eager" />
+      <img id="roomImg" style="display:none" alt="Made bed with clean bedding provided at the unit in a cleaned Bayonne Airbnb bedroom" width="1000" height="667" loading="eager" />
       <div class="check-body">
         <h3 id="roomTitle">Bedrooms — hotel standard</h3>
         <ul class="check-list" id="roomList"></ul>
@@ -480,7 +480,7 @@ footer a{text-decoration:none} footer a:hover{color:var(--teal)}
     <div class="grid c3" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
       <div class="step"><div class="num">01</div><h3>Book in 2 minutes</h3><p>Message <a href="sms:+18455381219"><b>(845) 538-1219</b></a> with your address and calendar. One flat quote upfront — no hidden fees, ever.</p></div>
       <div class="step"><div class="num">02</div><h3>We clean &amp; reset</h3><p>Our Bayonne team arrives after check-out: deep clean, bed remake, restock and staging — following your property's own checklist.</p></div>
-      <div class="step"><div class="num">03</div><h3>Guests walk into 5 stars</h3><p>The apartment is photo-ready before check-in. You get peace of mind, better reviews and more rebookings — without lifting a finger.</p></div>
+      <div class="step"><div class="num">03</div><h3>Guests walk into a photo-ready apartment</h3><p>The apartment is photo-ready before check-in. You get peace of mind, better reviews and more rebookings — without lifting a finger.</p></div>
     </div>
 
     <div style="height:34px"></div>
@@ -605,8 +605,8 @@ footer a{text-decoration:none} footer a:hover{color:var(--teal)}
 
     <div style="height:34px"></div>
     <div class="cta-band">
-      <h2>Ready for 5-star clean, every guest?</h2>
-      <p class="ar" dir="rtl" lang="ar" style="font-size:17px">جاهز لتنظيف خمس نجوم مع كل ضيف؟ كلمنا النهاردة وخد سعرك مجانًا.</p>
+      <h2>Ready for a spotless clean, every guest?</h2>
+      <p class="ar" dir="rtl" lang="ar" style="font-size:17px">جاهز لتنظيف مثالي مع كل ضيف؟ كلمنا النهاردة وخد سعرك مجانًا.</p>
       <a class="btn btn-amber" href="sms:+18455381219" style="font-size:17px;padding:16px 30px">💬 Message (845) 538-1219</a>
       <div style="margin-top:13px;font-size:14px;color:var(--on-pine)">Mon–Sat, 8 AM – 8 PM • Bayonne, NJ 07002 • njfixpro.com</div>
     </div>
@@ -660,19 +660,19 @@ footer a{text-decoration:none} footer a:hover{color:var(--teal)}
 (function(){
   // Room checklists
   var rooms = {
-    bedroom: { title:"Bedrooms — hotel standard", img:"images/Messenger_creation_0F0B0845-A6BF-41F7-9319-32143FAE9DC8_4_r4d5.jpeg", alt:"Made bed with clean bedding provided at the unit in a cleaned Bayonne Airbnb bedroom",
+    bedroom: { title:"Bedrooms — hotel standard", img:"", alt:"Made bed with clean bedding provided at the unit in a cleaned Bayonne Airbnb bedroom",
       items:["Beds remade with clean bedding at the unit","Beds remade tight & styled — the photo guests judge first","Clean towels at the unit, folded on every bed","Dusting: nightstands, lamps, headboards & surfaces","Mirrors & windows spot-checked and polished","Floors vacuumed & mopped, corners included","Closets & drawers checked, emptied and wiped"] },
-    bathroom: { title:"Bathrooms — sanitized & sparkling", img:"images/Messenger_creation_44443739-054C-47D5-85F0-887BF65DC097_11_nv02.jpeg", alt:"Real cleaned Bayonne Airbnb bathroom, sanitized and sparkling after an NJFixPro turnover",
+    bathroom: { title:"Bathrooms — sanitized & sparkling", img:"", alt:"Real cleaned Bayonne Airbnb bathroom, sanitized and sparkling after an NJFixPro turnover",
       items:["Toilet, shower, tub & sink scrubbed and disinfected","Grout, faucets & fixtures polished — no water spots","Mirrors streak-free, glass shining","Fresh towels & bath mat set out, hotel-style","Toilet paper, soap & toiletries restocked","Hair removed everywhere — drains, floors, corners","Trash emptied, liner replaced, floor mopped"] },
-    kitchen: { title:"Kitchen — degreased & guest-ready", img:"images/Messenger_creation_CEDD2A12-9767-45CF-BB34-4F4C1035551B_12_viq5.jpeg", alt:"Real cleaned Bayonne Airbnb kitchen with clean counters and appliances after an NJFixPro turnover",
+    kitchen: { title:"Kitchen — degreased & guest-ready", img:"", alt:"Real cleaned Bayonne Airbnb kitchen with clean counters and appliances after an NJFixPro turnover",
       items:["Counters, backsplash & sink sanitized","Stove, microwave & fridge cleaned inside and out","Dishes cleaned and put away","Coffee maker emptied & reset for the next guest","Trash out, fresh liner, recycling sorted","Dish soap, pods, sponge & paper towels restocked","Floors swept & mopped — no sticky spots"] },
-    living: { title:"Living areas — photo-ready finish", img:"images/Messenger_creation_41773A32-5D41-458C-AC1A-1C4304AD8723_8_g783.jpeg", alt:"Real cleaned Bayonne Airbnb bedroom after an NJFixPro turnover clean",
+    living: { title:"Living areas — photo-ready finish", img:"", alt:"Real cleaned Bayonne Airbnb bedroom after an NJFixPro turnover clean",
       items:["Sofas & cushions straightened, lint & hair removed","All surfaces dusted: tables, TV, shelves, remotes wiped","Floors vacuumed & mopped throughout","Windows & glass spot-cleaned for natural light","Entryway reset: shoes, mats & welcome touches","Final walkthrough & staging — ready for photos","Damage or missing items reported to you with photos"] }
   };
   var img=document.getElementById('roomImg'), ttl=document.getElementById('roomTitle'), list=document.getElementById('roomList');
   function render(key){
     var r=rooms[key]; if(!r) return;
-    img.src=r.img; img.alt=r.alt; ttl.textContent=r.title;
+    if(r.img){img.src=r.img;img.alt=r.alt;img.style.display="";}else{img.removeAttribute("src");img.style.display="none";} ttl.textContent=r.title;
     list.innerHTML=r.items.map(function(i){return '<li><span>'+i+'</span></li>'}).join('');
   }
   document.querySelectorAll('.tab').forEach(function(t){
