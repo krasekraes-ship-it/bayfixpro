@@ -16,7 +16,7 @@ jobs:
           python-version: '3.12'
       - name: Install Pillow
         run: pip install Pillow
-      - name: Compress images in images/
+      - name: Compress and resize images in images/
         run: |
           python3 << 'PY'
           import os
@@ -33,6 +33,10 @@ jobs:
                   total_old += old
                   with Image.open(path) as im:
                       fmt = im.format
+                      orig_w, orig_h = im.size
+                      if im.width > 800:
+                          new_h = round(im.height * 800 / im.width)
+                          im = im.resize((800, new_h), Image.LANCZOS)
                       tmp = path + '.tmp'
                       if fmt == 'WEBP':
                           im.save(tmp, 'WEBP', quality=72, method=6)
@@ -45,11 +49,11 @@ jobs:
                   new = os.path.getsize(tmp)
                   if new < old:
                       os.replace(tmp, path)
-                      print(f'{path}: {old} -> {new} ({100 * new // old}%)')
+                      print(f'{path}: {orig_w}x{orig_h} {old} -> {new} ({100 * new // old}%)')
                       total_new += new
                   else:
                       os.remove(tmp)
-                      print(f'{path}: {old} unchanged (compressed {new} not smaller)')
+                      print(f'{path}: {orig_w}x{orig_h} {old} unchanged (compressed {new} not smaller)')
                       total_new += old
           print(f'TOTAL: {total_old} -> {total_new} ({100 * total_new // total_old}%)')
           PY
