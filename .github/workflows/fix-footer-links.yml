@@ -1,0 +1,36 @@
+name: Fix footer links
+on:
+  push:
+    paths:
+      - '.github/workflows/fix-footer-links.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace footer links only
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('index.html')
+          s = p.read_text(encoding='utf-8')
+          pairs = [
+              ('https://www.facebook.com/profile.php?id=61592267797829', 'https://www.facebook.com/NJFixPro/'),
+              ('https://share.google/Sn4s0Nn4Z8x8HmB5H', 'https://share.google/wrC2nzUXFJcHqy0LW'),
+          ]
+          for old, new in pairs:
+              n = s.count(old)
+              print(old, n)
+              assert n >= 1, old
+              s = s.replace(old, new)
+          p.write_text(s, encoding='utf-8')
+          PY
+          rm .github/workflows/fix-footer-links.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html .github/workflows/fix-footer-links.yml
+          git diff --cached --stat
+          git commit -m 'Fix Facebook and Google footer links'
+          git push
