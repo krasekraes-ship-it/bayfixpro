@@ -14,17 +14,17 @@ jobs:
         run: |
           python3 - <<'PY'
           from pathlib import Path
+          import re
           p = Path('index.html')
           s = p.read_text(encoding='utf-8')
-          pairs = [
-              ('https://www.facebook.com/profile.php?id=61592267797829', 'https://www.facebook.com/NJFixPro/'),
-              ('https://share.google/Sn4s0Nn4Z8x8HmB5H', 'https://share.google/wrC2nzUXFJcHqy0LW'),
-          ]
-          for old, new in pairs:
-              n = s.count(old)
-              print(old, n)
-              assert n >= 1, old
-              s = s.replace(old, new)
+          old_fb = 'https://www.facebook.com/profile.php?id=61592267797829'
+          print('facebook', s.count(old_fb))
+          assert s.count(old_fb) >= 1
+          s = s.replace(old_fb, 'https://www.facebook.com/NJFixPro/')
+          found = re.findall(r'https?://share\.google/[A-Za-z0-9_-]+', s)
+          print('share.google found', found)
+          assert found, 'no share.google link in index.html'
+          s = re.sub(r'https?://share\.google/[A-Za-z0-9_-]+', 'https://share.google/wrC2nzUXFJcHqy0LW', s)
           p.write_text(s, encoding='utf-8')
           PY
           rm .github/workflows/fix-footer-links.yml
